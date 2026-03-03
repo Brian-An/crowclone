@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CrowClone Widget Dev</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        padding: 40px;
+        background: #f0f0f0;
+        margin: 0;
+      }
+      h1 { color: #333; }
+      p { color: #666; }
+      #chat-widget {
+        width: 400px;
+        height: 600px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Host Page (simulated)</h1>
+    <p>The widget renders below inside Shadow DOM:</p>
+    <div id="chat-widget"></div>
+    <script type="module">
+      import "./src/index.ts";
+      window.CrowClone.init({
+        el: "#chat-widget",
+        projectId: "dev-project",
+        apiUrl: "http://localhost:3001/api",
+        greeting: "Hi! How can I help you today?",
+      });
+    </script>
+  </body>
+</html>
