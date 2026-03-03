@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+
+# Prisma
+/packages/db/generated/prisma
+
+# Build artifacts
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+
+# Editor
+.vscode/settings.json

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Website - CrowClone Widget Demo</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: Georgia, 'Times New Roman', serif;
+        background: #fafafa;
+        color: #333;
+        line-height: 1.7;
+      }
+      header {
+        background: #1a1a2e;
+        color: white;
+        padding: 20px 40px;
+      }
+      header h1 { font-size: 1.4rem; }
+      main {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      main h2 {
+        color: #1a1a2e;
+        margin-bottom: 16px;
+        font-size: 1.8rem;
+      }
+      main p {
+        margin-bottom: 16px;
+        font-size: 1.1rem;
+        color: #555;
+      }
+      .card {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 20px;
+      }
+      /* This style should NOT leak into the widget */
+      input {
+        border: 3px solid red !important;
+        font-size: 24px !important;
+        background: yellow !important;
+      }
+      button {
+        background: green !important;
+        color: white !important;
+        font-size: 20px !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Acme Corp - Sample Website</h1>
+    </header>
+    <main>
+      <h2>Welcome to our platform</h2>
+      <div class="card">
+        <p>
+          This is a sample host website demonstrating the CrowClone embedded
+          widget. The widget renders in a Shadow DOM, so the aggressive CSS
+          styles on this page (red borders on inputs, green buttons) should NOT
+          affect the widget's appearance.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Host page form (styled aggressively)</h3>
+        <p>
+          <input type="text" placeholder="This input has red border + yellow bg" />
+        </p>
+        <p>
+          <button>This button is green</button>
+        </p>
+      </div>
+    </main>
+
+    <div id="chat-widget"></div>
+
+    <script src="../../packages/widget/dist/crow-clone-widget.js"></script>
+    <script>
+      window.CrowClone.init({
+        el: "#chat-widget",
+        projectId: "sample-project",
+        apiUrl: "http://localhost:3001/api",
+        greeting: "Hi there! I'm the CrowClone AI assistant. How can I help you today?",
+        placeholder: "Ask me anything...",
+      });
+    </script>
+  </body>
+</html>
